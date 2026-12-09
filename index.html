@@ -115,13 +115,18 @@
   .btn.dark { background: var(--feature-bg); color: var(--feature-ink); }
   .btn:hover { opacity: .9; }
 
-  .terminal { background: var(--term-bg); border: 1px solid var(--term-border); border-radius: 14px; overflow: hidden; }
-  .term-bar { display: flex; align-items: center; gap: 6px; padding: 11px 14px; background: var(--term-bar); }
-  .term-bar span { width: 10px; height: 10px; border-radius: 50%; background: var(--term-border); }
-  .term-bar b { margin-left: 8px; font-family: var(--mono); font-size: 11px; font-weight: 400; color: var(--t-dim); }
-  .term-body { padding: 18px 20px 22px; font-family: var(--mono); font-size: 13px; color: var(--t-ink); line-height: 1.9; }
+  .terminal { background: var(--term-bg); border: 1px solid var(--term-border); border-radius: 16px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,.25); }
+  .term-bar { display: flex; align-items: center; gap: 8px; padding: 14px 18px; border-bottom: 1px solid var(--term-border); }
+  .term-bar span { width: 12px; height: 12px; border-radius: 50%; }
+  .term-bar span:nth-child(1) { background: #ff5f57; }
+  .term-bar span:nth-child(2) { background: #febc2e; }
+  .term-bar span:nth-child(3) { background: #28c840; }
+  .term-bar b { margin-left: 10px; font-family: var(--mono); font-size: 13px; font-weight: 400; color: var(--t-dim); }
+  .term-body { padding: 26px 28px 30px; font-family: var(--mono); font-size: 15px; color: var(--t-ink); line-height: 2; white-space: pre; overflow-x: auto; }
+  .term-body .cmd { color: #ffffff; font-weight: 600; }
+  .term-body .gap { display: block; height: 6px; }
   .p { color: var(--t-green); } .d { color: var(--t-blue); } .y { color: var(--t-yellow); } .c { color: var(--t-dim); }
-  .cursor { display: inline-block; width: 8px; height: 15px; background: var(--t-green); vertical-align: -2px; animation: blink 1.1s steps(1) infinite; }
+  .cursor { display: inline-block; width: 10px; height: 19px; background: var(--t-blue); vertical-align: -4px; animation: blink 1.1s steps(1) infinite; }
   @keyframes blink { 50% { opacity: 0; } }
 
   /* stats */
@@ -265,20 +270,14 @@
       </div>
     </div>
     <div class="terminal" aria-label="터미널 스타일 자기소개">
-      <div class="term-bar"><span></span><span></span><span></span><b>~/blue-team-quest</b></div>
-      <div class="term-body">
-        <div><span class="p">seo@btq</span>:<span class="d">~</span>$ whoami</div>
-        <div>서기혁 <span class="c"># 보안 분야 취업 준비 중</span></div>
-        <div><span class="p">seo@btq</span>:<span class="d">~</span>$ cat quest.txt</div>
-        <div>Blue Team Quest · 13주 · 2026.12 ~ 2027.03</div>
-        <div><span class="p">seo@btq</span>:<span class="d">~</span>$ ls stages/</div>
-        <div><span class="y">01_lab</span>  02_webapp  03_siem</div>
-        <div>04_ml  05_soar  06_portfolio</div>
-        <div><span class="p">seo@btq</span>:<span class="d">~</span>$ vagrant status</div>
-        <div>target    <span class="p">running</span></div>
-        <div>attacker  <span class="p">running</span></div>
-        <div><span class="p">seo@btq</span>:<span class="d">~</span>$ <span class="cursor"></span></div>
-      </div>
+      <div class="term-bar"><span></span><span></span><span></span><b>seo@btq:~</b></div>
+<div class="term-body"><span class="p">$</span> <span class="cmd">whoami</span>
+Seo_gihyeok · security analyst (aspiring)
+<span class="gap"></span><span class="p">$</span> <span class="cmd">cat quest.txt</span>
+<span class="d">[01]</span> ATTACK  <span class="c">→</span> 취약 웹앱 · nmap · 공격 로그
+<span class="d">[02]</span> DETECT  <span class="c">→</span> SIEM · 탐지 룰 · ML 이상 탐지
+<span class="d">[03]</span> RESPOND <span class="c">→</span> SOAR · 플레이북 · 자동 대응
+<span class="gap"></span><span class="p">$</span> <span class="cursor"></span></div>
     </div>
   </div>
 </header>
