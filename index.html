@@ -250,6 +250,7 @@
       <a href="#training">Training</a>
       <a href="#project">Project</a>
       <a href="#lab">Lab</a>
+      <a href="#vulns">Web App</a>
       <a href="#logs">Logs</a>
       <a href="#vision">Vision</a>
     </div>
@@ -391,7 +392,7 @@ Seo_gihyeok · security engineer (aspiring)
       </div>
       <ol class="timeline">
         <li class="step done"><span class="wk">W1</span><b>준비 · 실습 랩</b><span class="s">외부와 분리된 랩, GitHub</span><br><span class="badge">DONE</span></li>
-        <li class="step next"><span class="wk">W2–4</span><b>공격 대상 웹앱</b><span class="s">의도한 취약점, 보안 점검</span><br><span class="badge">NEXT</span></li>
+        <li class="step next"><span class="wk">W2–4</span><b>공격 대상 웹앱</b><span class="s">의도한 취약점, 보안 점검</span><br><span class="badge">진행 중</span></li>
         <li class="step"><span class="wk">W5–8</span><b>직접 만드는 SIEM</b><span class="s">수집 → 탐지 룰 → 대시보드</span><br><span class="badge">PLANNED</span></li>
         <li class="step"><span class="wk">W9–10</span><b>ML 이상 탐지</b><span class="s">데이터셋·모델, SIEM 연결</span><br><span class="badge">PLANNED</span></li>
         <li class="step"><span class="wk">W11–12</span><b>직접 만드는 SOAR</b><span class="s">플레이북, 자동 대응</span><br><span class="badge">PLANNED</span></li>
@@ -452,8 +453,52 @@ Seo_gihyeok · security engineer (aspiring)
     </div>
   </section>
 
-  <section class="block reveal" id="logs">
+  <section class="block reveal" id="vulns">
     <span class="sec-no">06</span>
+    <h2 class="sec-title">Attack-Target Web App</h2>
+    <p class="sec-sub">같은 공격을 취약·안전 두 모드에서 돌려, 방어의 효과를 로그로 비교합니다</p>
+    <div class="card">
+      <div class="proj-top">
+        <div>
+          <div class="pid">W2</div>
+          <h3>의도한 취약점 5종 · 모드 전환 로그</h3>
+          <p class="desc">로그인·게시판 웹앱(Flask + SQLite)에 취약점을 심고, <span class="kbd">VULN_MODE</span> 하나로 취약/안전을 전환합니다. 모든 요청·로그인 실패·업로드가 모드 표시와 함께 JSON 한 줄 로그로 남아, 탐지 룰(5주차)의 재료가 됩니다.</p>
+        </div>
+        <a class="btn dark" href="https://github.com/ZAKSIMs/blue-team-quest/blob/main/docs/vulns.md" target="_blank" rel="noopener">취약점 정리 ↗</a>
+      </div>
+      <div class="chips">
+        <span class="chip mono">Flask</span>
+        <span class="chip mono">SQLite</span>
+        <span class="chip mono">nginx · gunicorn</span>
+        <span class="chip mono">systemd</span>
+        <span class="chip">취약점 5 · 2 모드</span>
+      </div>
+      <table style="width:100%;border-collapse:collapse;margin:20px 0 10px;font-size:14px">
+        <thead>
+          <tr style="text-align:left;border-bottom:2px solid var(--line)">
+            <th style="padding:10px 8px;color:var(--ink)">취약점</th>
+            <th style="padding:10px 8px;color:var(--bad)">취약 모드</th>
+            <th style="padding:10px 8px;color:var(--ok)">안전 모드 (방어)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom:1px solid var(--line)"><td style="padding:10px 8px;color:var(--ink);font-weight:600">약한 로그인</td><td style="padding:10px 8px;color:var(--text)">로그인 실패 제한 없음 (무차별 대입)</td><td style="padding:10px 8px;color:var(--text)">IP+아이디 5회 실패 시 잠금</td></tr>
+          <tr style="border-bottom:1px solid var(--line)"><td style="padding:10px 8px;color:var(--ink);font-weight:600">SQL 인젝션</td><td style="padding:10px 8px;color:var(--text)">검색 입력을 쿼리에 그대로 결합</td><td style="padding:10px 8px;color:var(--text)">파라미터 바인딩</td></tr>
+          <tr style="border-bottom:1px solid var(--line)"><td style="padding:10px 8px;color:var(--ink);font-weight:600">저장형 XSS</td><td style="padding:10px 8px;color:var(--text)">글 본문을 이스케이프 없이 출력</td><td style="padding:10px 8px;color:var(--text)">자동 이스케이프 + CSP</td></tr>
+          <tr style="border-bottom:1px solid var(--line)"><td style="padding:10px 8px;color:var(--ink);font-weight:600">디렉터리 노출</td><td style="padding:10px 8px;color:var(--text)">nginx가 백업 폴더 목록 공개</td><td style="padding:10px 8px;color:var(--text)">접근 차단 (403)</td></tr>
+          <tr><td style="padding:10px 8px;color:var(--ink);font-weight:600">파일 업로드</td><td style="padding:10px 8px;color:var(--text)">확장자·경로 검증 없음</td><td style="padding:10px 8px;color:var(--text)">확장자 제한 + 안전한 파일명</td></tr>
+        </tbody>
+      </table>
+      <div class="lab-facts">
+        <div><b>같은 공격, 두 결과</b>취약 모드는 공격이 통하고 안전 모드는 막힙니다. 두 로그의 차이가 탐지 룰의 근거가 됩니다.</div>
+        <div><b>로그 우선 설계</b>공격 흔적이 남도록 먼저 로그를 설계하고, 그 위에 취약점을 하나씩 올렸습니다.</div>
+        <div><b>격리 유지</b>취약한 웹앱은 랩 내부에서만 열고, FLAG·공격 문자열은 공개하지 않습니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block reveal" id="logs">
+    <span class="sec-no">07</span>
     <h2 class="sec-title">Troubleshooting Log</h2>
     <p class="sec-sub">AI가 틀린 순간, 근거로 확인하고 원인을 기록합니다</p>
 
@@ -478,10 +523,32 @@ Seo_gihyeok · security engineer (aspiring)
       </div>
       <a class="link" href="https://github.com/ZAKSIMs/blue-team-quest/blob/main/logs/2026-12-09.md" target="_blank" rel="noopener">전체 로그 보기 →</a>
     </article>
+    <article class="card log">
+      <div class="meta">2026-12-14 · W2 · VMware host-only</div>
+      <h3>내 PC 브라우저만 target 접속 불가 — AI가 원인을 잘못 추측</h3>
+      <div class="pag">
+        <div class="pb"><h4>PROBLEM</h4>attacker VM에서는 되는데 내 PC 브라우저만 <code>TIMED_OUT</code>. AI는 남은 VirtualBox 어댑터 충돌로 추측.</div>
+        <div class="ac"><h4>ACTION</h4>진단 결과 VMnet5 어댑터가 주소를 못 받아 <code>169.254.x.x</code> 상태였음을 확인하고 고정 IP를 부여.</div>
+        <div class="gr"><h4>GROWTH</h4>VM끼리 되고 호스트만 안 되면, 추측 전에 호스트 쪽 가상 어댑터 주소부터 본다.</div>
+      </div>
+      <a class="link" href="https://github.com/ZAKSIMs/blue-team-quest/blob/main/logs/2026-12-14-host-only-network.md" target="_blank" rel="noopener">전체 로그 보기 →</a>
+    </article>
+
+    <article class="card log">
+      <div class="meta">2026-12-14 · W2 · curl</div>
+      <h3>공격 테스트 요청이 로그에 남지 않음</h3>
+      <div class="pag">
+        <div class="pb"><h4>PROBLEM</h4>AI가 준 테스트용 <code>curl</code> 명령이 로그에 안 남음. 공격이 안 통하는 것처럼 보임.</div>
+        <div class="ac"><h4>ACTION</h4>종료 코드로 요청 자체가 안 나갔음을 확인(URL 인코딩 누락). 인코딩 방식에 따라 로그가 달라지는 것도 관찰.</div>
+        <div class="gr"><h4>GROWTH</h4>도구가 실패하면 로그도 없다 — 탐지 룰은 인코딩을 정규화한 뒤 검사해야 한다.</div>
+      </div>
+      <a class="link" href="https://github.com/ZAKSIMs/blue-team-quest/blob/main/logs/2026-12-14-curl-encoding.md" target="_blank" rel="noopener">전체 로그 보기 →</a>
+    </article>
+
   </section>
 
   <section class="block reveal" id="vision">
-    <span class="sec-no">07</span>
+    <span class="sec-no">08</span>
     <h2 class="sec-title">Career Vision</h2>
     <p class="sec-sub">어떤 보안 담당자가 되고 싶은가</p>
     <div class="vision">
