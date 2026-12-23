@@ -346,7 +346,7 @@ Seo_gihyeok · security engineer (aspiring)
         <h3>인프라 자동화 · 검증 습관</h3>
         <p class="desc">환경은 코드로 만들고, 판단은 근거로 합니다</p>
         <ul class="dots cols-2">
-          <li>Vagrant로 명령 한 번에 재구성되는 실습 랩</li>
+          <li>Vagrant로 VM을 명령 한 번에 만드는 실습 랩</li>
           <li>VirtualBox·VMware 가상화와 host-only 네트워크 분리</li>
           <li>AI의 답을 오류 메시지·로그·공식 문서로 검증</li>
           <li>문제 해결 과정을 주 2건 이상 양식에 맞춰 기록</li>
@@ -446,7 +446,7 @@ Seo_gihyeok · security engineer (aspiring)
         </g>
       </svg>
       <div class="lab-facts">
-        <div><b>명령 한 번으로 재구성</b><span class="kbd">vagrant up</span> 으로 랩 전체를 만들고 <span class="kbd">vagrant destroy</span> 로 지웁니다.</div>
+        <div><b>명령 한 번으로 VM 생성</b><span class="kbd">vagrant up</span> 으로 두 VM과 네트워크를 만들고 <span class="kbd">vagrant destroy</span> 로 지웁니다.</div>
         <div><b>외부와 분리</b>취약한 웹앱은 인터넷에 열지 않고, 공개는 이 포트폴리오만 합니다.</div>
         <div><b>컨테이너 대신 VM</b>SIEM이 읽을 실제 syslog·systemd 로그가 있는 서버 환경이 필요해서입니다.</div>
       </div>
@@ -462,7 +462,7 @@ Seo_gihyeok · security engineer (aspiring)
         <div>
           <div class="pid">W2</div>
           <h3>의도한 취약점 5종 · 모드 전환 로그</h3>
-          <p class="desc">로그인·게시판 웹앱(Flask + SQLite)에 취약점을 심고, <span class="kbd">VULN_MODE</span> 하나로 취약/안전을 전환합니다. 모든 요청·로그인 실패·업로드가 모드 표시와 함께 JSON 한 줄 로그로 남아, 탐지 룰(5주차)의 재료가 됩니다.</p>
+          <p class="desc">로그인·게시판 웹앱(Flask + SQLite)에 취약점을 심고, <span class="kbd">VULN_MODE</span>와 nginx 설정으로 취약/안전을 전환합니다. 모든 요청·로그인 실패·업로드가 모드 표시와 함께 JSON 한 줄 로그로 남아, 탐지 룰(5주차)의 재료가 됩니다.</p>
         </div>
         <a class="btn dark" href="https://github.com/ZAKSIMs/blue-team-quest/blob/main/docs/vulns.md" target="_blank" rel="noopener">취약점 정리 ↗</a>
       </div>
@@ -492,7 +492,7 @@ Seo_gihyeok · security engineer (aspiring)
       <div class="lab-facts">
         <div><b>같은 공격, 두 결과</b>취약 모드는 공격이 통하고 안전 모드는 막힙니다. 두 로그의 차이가 탐지 룰의 근거가 됩니다.</div>
         <div><b>로그 우선 설계</b>공격 흔적이 남도록 먼저 로그를 설계하고, 그 위에 취약점을 하나씩 올렸습니다.</div>
-        <div><b>격리 유지</b>취약한 웹앱은 랩 내부에서만 열고, FLAG·공격 문자열은 공개하지 않습니다.</div>
+        <div><b>격리 유지</b>취약한 웹앱은 랩 내부에서만 열고, FLAG·공격 문자열은 이 페이지에 싣지 않습니다.</div>
       </div>
     </div>
   </section>
